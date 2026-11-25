@@ -7,9 +7,20 @@
  */
 
 export const OFFICIAL_CV = {
-  href: '/Prince-Dr-Adetoyi-Ezekiel-Olabode-Executive-CV.pdf',
-  filename: 'Prince-Dr-Adetoyi-Ezekiel-Olabode-Executive-CV.pdf',
+  href: '/Adetoyi_Olabode_Executive_CV.pdf',
+  filename: 'Adetoyi_Olabode_Executive_CV.pdf',
   label: 'Download Executive CV',
+} as const;
+
+export const HERO_PORTRAIT_SOURCES = {
+  webpSrcSet: '/images/hero/adetoyi-hero-720.webp 720w, /images/hero/adetoyi-hero-1080.webp 1080w',
+  jpegSrcSet: '/images/hero/adetoyi-hero-720.jpg 720w, /images/hero/adetoyi-hero-1080.jpg 1080w',
+  fallbackSrc: '/images/hero/adetoyi-hero-1080.jpg',
+  sizes: '(min-width: 1024px) 520px, (min-width: 640px) 448px, 92vw',
+  width: 1080,
+  height: 1440,
+  alt: 'Official high-resolution portrait of Prince Dr. Adetoyi Ezekiel Olabode in sky-blue traditional Yoruba agbada',
+  caption: 'Prince Dr. Adetoyi Ezekiel Olabode — Official Executive Portrait',
 } as const;
 
 export interface MediaAsset {
@@ -23,20 +34,20 @@ export interface MediaAsset {
 
 export const EXECUTIVE_PORTRAITS = {
   formalSuit: {
-    url: '/images/portrait-suit.jpg',
-    alt: 'Official studio portrait of Prince Dr. Adetoyi Ezekiel Olabode in dark executive suit',
+    url: '/images/hero/adetoyi-hero-1080.jpg',
+    alt: 'Official high-resolution portrait of Prince Dr. Adetoyi Ezekiel Olabode in sky-blue traditional Yoruba agbada',
     caption: 'Prince Dr. Adetoyi Ezekiel Olabode — Official Executive Portrait',
     credit: 'Executive Office Archive',
   } as MediaAsset,
   traditionalRoyal: {
-    url: '/images/portrait-traditional.jpg',
-    alt: 'Formal traditional portrait of Prince Dr. Adetoyi Ezekiel Olabode in ceremonial Yoruba agbada',
-    caption: 'Prince Dr. Adetoyi Ezekiel Olabode — Ceremonial Portrait',
+    url: '/images/portraits/leadership-seated-portrait.jpg',
+    alt: 'High-resolution seated portrait of Prince Dr. Adetoyi Ezekiel Olabode in deep royal purple traditional attire',
+    caption: 'Prince Dr. Adetoyi Ezekiel Olabode — Executive Leadership Portrait',
     credit: 'Executive Office Archive',
   } as MediaAsset,
   commissionerOffice: {
     url: '/images/portraits/commissioner-office-portrait.jpg',
-    alt: 'Official portrait of Prince Dr. Adetoyi Ezekiel Olabode in light blue agbada beneath the Nigerian Coat of Arms during his Ekiti State Commissioner tenure',
+    alt: 'Official portrait of Prince Dr. Adetoyi Ezekiel Olabode in sky-blue traditional agbada during his Ekiti State Commissioner tenure',
     caption: 'Official Portrait — Office of the Honourable Commissioner, Ekiti State',
     credit: 'Ekiti State Ministry of Agriculture & Food Security (2020–2022)',
   } as MediaAsset,
@@ -462,7 +473,7 @@ export const PRODUCT_MEDIA: Record<string, MediaAsset> = {
 };
 
 export const HOMEPAGE_EDITORIAL_STRIP: MediaAsset[] = [
-  EXECUTIVE_PORTRAITS.commissionerOffice,
+  EXECUTIVE_PORTRAITS.ekitiOffice,
   AGRICULTURAL_FIELDWORK_GALLERY[2], // Commercial Dairy Barn Inspection
   AGRICULTURAL_FIELDWORK_GALLERY[1], // Commercial Farmland Tractor
   COMMUNITY_IMPACT_MEDIA.womenFarmersOutreach,

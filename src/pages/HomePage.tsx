@@ -5,7 +5,7 @@ import { EXECUTIVE_IDENTITY, PUBLICATIONS } from '../data/profile';
 import {
   CREDENTIAL_AND_PRESS_MEDIA,
   ENTERPRISE_LEADERSHIP_MEDIA,
-  EXECUTIVE_PORTRAITS,
+  HERO_PORTRAIT_SOURCES,
   HOMEPAGE_EDITORIAL_STRIP,
   PUBLICATION_MEDIA,
   PUBLIC_SERVICE_MEDIA,
@@ -136,12 +136,28 @@ export function HomePage() {
                 />
                 <figure className="relative border border-[#0D1B2A]/15 bg-[#FCFBF8] p-3 sm:p-4">
                   <div className="aspect-[3/4] overflow-hidden bg-[#0D1B2A]">
-                    <img
-                      src={EXECUTIVE_PORTRAITS.formalSuit.url ?? ''}
-                      alt={EXECUTIVE_PORTRAITS.formalSuit.alt}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover object-top"
-                    />
+                    <picture className="block h-full w-full">
+                      <source
+                        type="image/webp"
+                        srcSet={HERO_PORTRAIT_SOURCES.webpSrcSet}
+                        sizes={HERO_PORTRAIT_SOURCES.sizes}
+                      />
+                      <source
+                        type="image/jpeg"
+                        srcSet={HERO_PORTRAIT_SOURCES.jpegSrcSet}
+                        sizes={HERO_PORTRAIT_SOURCES.sizes}
+                      />
+                      <img
+                        src={HERO_PORTRAIT_SOURCES.fallbackSrc}
+                        alt={HERO_PORTRAIT_SOURCES.alt}
+                        width={HERO_PORTRAIT_SOURCES.width}
+                        height={HERO_PORTRAIT_SOURCES.height}
+                        fetchPriority="high"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="block h-full w-full object-cover object-top"
+                      />
+                    </picture>
                   </div>
                   <figcaption className="flex items-baseline justify-between gap-4 pt-3.5 pb-1">
                     <div>

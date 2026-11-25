@@ -88,6 +88,7 @@ export function CvDownloadButton({
     <a
       href={OFFICIAL_CV.href}
       download={OFFICIAL_CV.filename}
+      type="application/pdf"
       className={`inline-flex items-center justify-center gap-2 font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${styles[variant]} ${sizes} ${className}`}
     >
       <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
