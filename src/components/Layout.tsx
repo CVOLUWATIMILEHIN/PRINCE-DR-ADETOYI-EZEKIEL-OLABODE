@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { motion } from 'motion/react';
-import { EXECUTIVE_IDENTITY } from '../data/profile';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { EXECUTIVE_IDENTITY, SITE_CREDITS } from '../data/profile';
 import { CvDownloadButton } from './EditorialPrimitives';
 
 const NAV_ITEMS = [
@@ -20,6 +20,12 @@ const NAV_ITEMS = [
 export function Layout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
+  const { scrollYProgress } = useScroll();
+  const readingScaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -79,13 +85,23 @@ export function Layout() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   `relative py-1 text-[13px] font-medium tracking-[0.01em] transition-colors whitespace-nowrap shrink-0 ${
-                    isActive
-                      ? 'text-[#0D1B2A] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-px after:bg-[#B59254]'
-                      : 'text-[#59636E] hover:text-[#0D1B2A]'
+                    isActive ? 'text-[#0D1B2A]' : 'text-[#59636E] hover:text-[#0D1B2A]'
                   }`
                 }
               >
-                {item.label}
+                {({ isActive }) => (
+                  <>
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-underline"
+                        transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+                        className="absolute right-0 bottom-0 left-0 h-px bg-[#B59254]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -106,77 +122,105 @@ export function Layout() {
             </button>
           </div>
         </div>
+
+        {/* Subtle Champagne Scroll Progress Hairline */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: readingScaleX }}
+          className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-[#B59254]"
+        />
       </header>
 
       {/* Mobile Executive Navigation Drawer */}
-      {drawerOpen && (
-        <div
-          className="fixed inset-0 z-50 xl:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation"
-        >
+      <AnimatePresence>
+        {drawerOpen && (
           <div
-            className="fixed inset-0 bg-[#0D1B2A]/65 backdrop-blur-[2px]"
-            onClick={() => setDrawerOpen(false)}
-          />
-          <div className="fixed top-0 right-0 bottom-0 flex w-full max-w-sm flex-col bg-[#0D1B2A] text-[#F7F4EE] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#F7F4EE]/10 px-7 py-5">
-              <span className="font-mono text-[11px] tracking-[0.18em] text-[#D2B47C]">
-                EXECUTIVE DOSSIER
-              </span>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#F7F4EE]/15 text-[#F7F4EE] hover:border-[#D2B47C] hover:text-[#D2B47C]"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <nav aria-label="Mobile Navigation" className="flex-1 overflow-y-auto px-7 py-6">
-              <ul>
-                {NAV_ITEMS.map((item, idx) => (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      end={item.to === '/'}
-                      className={({ isActive }) =>
-                        `flex items-baseline justify-between border-b border-[#F7F4EE]/10 py-3.5 transition-colors ${
-                          isActive ? 'text-[#D2B47C]' : 'text-[#F7F4EE]/80 hover:text-[#F7F4EE]'
-                        }`
-                      }
-                    >
-                      <span className="font-serif text-2xl font-medium">{item.label}</span>
-                      <span className="font-mono text-[11px] opacity-60">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="border-t border-[#F7F4EE]/10 bg-[#091420] px-7 py-6">
-              <CvDownloadButton variant="champagne" size="md" className="w-full" />
-              <div className="mt-5 space-y-1.5 text-xs text-[#F7F4EE]/65">
-                <p>{EXECUTIVE_IDENTITY.location}</p>
-                <p>{EXECUTIVE_IDENTITY.email}</p>
-                <p className="tabular-nums">{EXECUTIVE_IDENTITY.phone}</p>
+            className="fixed inset-0 z-50 xl:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="fixed inset-0 bg-[#0D1B2A]/65 backdrop-blur-[2px]"
+              onClick={() => setDrawerOpen(false)}
+            />
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: '0%' }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-0 right-0 bottom-0 flex w-full max-w-sm flex-col bg-[#0D1B2A] text-[#F7F4EE] shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-[#F7F4EE]/10 px-7 py-5">
+                <span className="font-mono text-[11px] tracking-[0.18em] text-[#D2B47C]">
+                  EXECUTIVE DOSSIER
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-[#F7F4EE]/15 text-[#F7F4EE] transition-colors hover:border-[#D2B47C] hover:text-[#D2B47C]"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
               </div>
-            </div>
+
+              <nav aria-label="Mobile Navigation" className="flex-1 overflow-y-auto px-7 py-6">
+                <ul>
+                  {NAV_ITEMS.map((item, idx) => (
+                    <motion.li
+                      key={item.to}
+                      initial={{ opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.32,
+                        delay: 0.05 + idx * 0.03,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                    >
+                      <NavLink
+                        to={item.to}
+                        end={item.to === '/'}
+                        className={({ isActive }) =>
+                          `flex items-baseline justify-between border-b border-[#F7F4EE]/10 py-3.5 transition-colors ${
+                            isActive ? 'text-[#D2B47C]' : 'text-[#F7F4EE]/80 hover:text-[#F7F4EE]'
+                          }`
+                        }
+                      >
+                        <span className="font-serif text-2xl font-medium">{item.label}</span>
+                        <span className="font-mono text-[11px] opacity-60">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </NavLink>
+                    </motion.li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="border-t border-[#F7F4EE]/10 bg-[#091420] px-7 py-6">
+                <CvDownloadButton variant="champagne" size="md" className="w-full" />
+                <div className="mt-5 space-y-1.5 text-xs text-[#F7F4EE]/65">
+                  <p>{EXECUTIVE_IDENTITY.location}</p>
+                  <p>{EXECUTIVE_IDENTITY.email}</p>
+                  <p className="tabular-nums">{EXECUTIVE_IDENTITY.phone}</p>
+                </div>
+              </div>
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
 
       {/* Smooth Page Transition Wrapper */}
       <main id="main-content" className="flex-1">
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
         >
           <Outlet />
         </motion.div>
@@ -306,11 +350,39 @@ export function Layout() {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[#F7F4EE]/12 pt-8 text-xs text-[#F7F4EE]/50 sm:flex-row sm:items-center">
-            <p>
-              &copy; {new Date().getFullYear()} Prince Dr. Adetoyi Ezekiel Olabode. Official Executive Digital Identity.
-            </p>
-            <p>Lagos, Nigeria · References available on request</p>
+          <div className="mt-16 flex flex-col items-start justify-between gap-5 border-t border-[#F7F4EE]/12 pt-8 text-xs text-[#F7F4EE]/55 md:flex-row md:items-center">
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+              <p>
+                &copy; {new Date().getFullYear()} Prince Dr. Adetoyi Ezekiel Olabode. Official Executive Digital Identity.
+              </p>
+              <span className="hidden text-[#F7F4EE]/25 sm:inline" aria-hidden="true">
+                ·
+              </span>
+              <p>Lagos, Nigeria · References available on request</p>
+            </div>
+
+            <a
+              href={SITE_CREDITS.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={
+                SITE_CREDITS.brandName
+                  ? `${SITE_CREDITS.label} ${SITE_CREDITS.brandName} — visit portfolio`
+                  : `${SITE_CREDITS.label} — visit developer portfolio`
+              }
+              className="group inline-flex min-h-[40px] items-center gap-2 border border-[#F7F4EE]/20 bg-[#F7F4EE]/[0.03] px-4 py-2 text-xs font-medium tracking-[0.06em] text-[#F7F4EE]/85 transition-all duration-200 hover:border-[#D2B47C] hover:bg-[#D2B47C]/10 hover:text-[#F7F4EE] whitespace-nowrap shrink-0"
+            >
+              <span>{SITE_CREDITS.label}</span>
+              {SITE_CREDITS.brandName && (
+                <span className="font-serif text-sm font-semibold tracking-normal text-[#D2B47C]">
+                  {SITE_CREDITS.brandName}
+                </span>
+              )}
+              <ArrowUpRight
+                className="h-3.5 w-3.5 text-[#D2B47C] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
           </div>
         </div>
       </footer>

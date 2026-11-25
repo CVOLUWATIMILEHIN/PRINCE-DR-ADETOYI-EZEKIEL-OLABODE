@@ -1,7 +1,9 @@
 import { useEffect, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { OFFICIAL_CV, type MediaAsset } from '../data/media';
+
+const EASE_EDITORIAL: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface EditorialHeadingProps {
   index?: string;
@@ -29,7 +31,14 @@ export function EditorialHeading({
         } ${light ? 'text-[#D2B47C]' : 'text-[#B59254]'}`}
       >
         {index && <span className="font-mono">{index}</span>}
-        <span className="h-px w-8 bg-[#B59254]/75" aria-hidden="true" />
+        <motion.span
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
+          className="h-px w-8 origin-left bg-[#B59254]/75"
+          aria-hidden="true"
+        />
         <span>{kicker}</span>
       </div>
       <h2
@@ -106,10 +115,10 @@ interface RevealProps {
 export function Reveal({ children, delay = 0, className = '' }: RevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.65, delay, ease: EASE_EDITORIAL }}
       className={className}
     >
       {children}
@@ -146,23 +155,40 @@ export function MonographHeader({
       <div className="mx-auto max-w-[1320px] px-6 pt-16 pb-16 sm:px-10 sm:pt-24 sm:pb-20">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
               className={`flex items-center gap-3 text-[11px] font-medium tracking-[0.18em] ${
                 isDark ? 'text-[#D2B47C]' : 'text-[#B59254]'
               }`}
             >
-              <span className="h-px w-10 bg-[#B59254]" aria-hidden="true" />
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.6, delay: 0.08, ease: EASE_EDITORIAL }}
+                className="h-px w-10 origin-left bg-[#B59254]"
+                aria-hidden="true"
+              />
               <span>{kicker}</span>
-            </div>
-            <h1
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.1, ease: EASE_EDITORIAL }}
               className={`mt-5 font-serif text-4xl font-medium tracking-[-0.015em] sm:text-6xl sm:leading-[1.06] ${
                 isDark ? 'text-[#F7F4EE]' : 'text-[#0D1B2A]'
               }`}
             >
               {title}
-            </h1>
+            </motion.h1>
           </div>
-          <div className="lg:col-span-4 lg:pb-1">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.18, ease: EASE_EDITORIAL }}
+            className="lg:col-span-4 lg:pb-1"
+          >
             <p
               className={`text-sm leading-[1.85] sm:text-[15px] ${
                 isDark ? 'text-[#F7F4EE]/75' : 'text-[#59636E]'
@@ -179,9 +205,18 @@ export function MonographHeader({
                 {meta}
               </p>
             )}
-          </div>
+          </motion.div>
         </div>
-        {children && <div className="mt-10 flex flex-wrap items-center gap-5">{children}</div>}
+        {children && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.25, ease: EASE_EDITORIAL }}
+            className="mt-10 flex flex-wrap items-center gap-5"
+          >
+            {children}
+          </motion.div>
+        )}
       </div>
     </section>
   );
@@ -223,8 +258,6 @@ export function EditorialLightbox({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeAsset, isCollection, items, currentIndex, onNavigate, onClose]);
 
-  if (!activeAsset) return null;
-
   const handlePrev = () => {
     if (isCollection && items && onNavigate) {
       onNavigate((currentIndex - 1 + items.length) % items.length);
@@ -238,17 +271,27 @@ export function EditorialLightbox({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={activeAsset.caption}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1B2A]/92 p-4 sm:p-8 backdrop-blur-xs"
-      onClick={onClose}
-    >
-      <div
-        className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border border-[#F7F4EE]/15 bg-[#FCFBF8] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {activeAsset && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeAsset.caption}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1B2A]/92 p-4 sm:p-8 backdrop-blur-xs"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+            className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border border-[#F7F4EE]/15 bg-[#FCFBF8] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
         <div className="flex items-center justify-between border-b border-[#0D1B2A]/10 px-5 py-3.5 sm:px-6">
           <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.14em] text-[#B59254]">
             <span>{metaLabel ?? 'PHOTOGRAPHIC ARCHIVE'}</span>
@@ -340,7 +383,9 @@ export function EditorialLightbox({
             </div>
           )}
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

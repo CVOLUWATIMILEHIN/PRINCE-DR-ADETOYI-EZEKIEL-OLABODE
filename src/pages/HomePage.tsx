@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { EXECUTIVE_IDENTITY, PUBLICATIONS } from '../data/profile';
 import {
   CREDENTIAL_AND_PRESS_MEDIA,
@@ -19,7 +20,10 @@ import {
   EditorialLightbox,
   Reveal,
 } from '../components/EditorialPrimitives';
+import { useIntroRevealed } from '../components/IntroPreloader';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+
+const EASE_EDITORIAL: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const VERIFIED_LEDGER = [
   {
@@ -66,6 +70,7 @@ export function HomePage() {
     index: number;
     label: string;
   } | null>(null);
+  const introRevealed = useIntroRevealed();
   const featuredBook = PUBLICATIONS[0];
 
   useDocumentMeta({
@@ -86,32 +91,66 @@ export function HomePage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Editorial Left Column */}
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] font-medium tracking-[0.2em] text-[#B59254]">
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={introRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                transition={{ duration: 0.6, delay: 0.12, ease: EASE_EDITORIAL }}
+                className="font-mono text-[11px] font-medium tracking-[0.2em] text-[#B59254]"
+              >
                 {EXECUTIVE_IDENTITY.designationLine}
-              </p>
+              </motion.p>
 
-              <h1 className="mt-6 font-serif text-[42px] leading-[1.05] font-medium tracking-[-0.02em] text-[#0D1B2A] sm:text-6xl lg:text-[66px]">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={introRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.75, delay: 0.2, ease: EASE_EDITORIAL }}
+                className="mt-6 font-serif text-[42px] leading-[1.05] font-medium tracking-[-0.02em] text-[#0D1B2A] sm:text-6xl lg:text-[66px]"
+              >
                 {EXECUTIVE_IDENTITY.heroHeadline}
-              </h1>
+              </motion.h1>
 
-              <div className="my-8 h-px w-24 bg-[#B59254]" aria-hidden="true" />
+              <motion.div
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={introRevealed ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
+                transition={{ duration: 0.65, delay: 0.32, ease: EASE_EDITORIAL }}
+                className="my-8 h-px w-24 origin-left bg-[#B59254]"
+                aria-hidden="true"
+              />
 
-              <p className="max-w-xl text-base leading-[1.85] text-[#1F2730] sm:text-[17px]">
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={introRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                transition={{ duration: 0.7, delay: 0.36, ease: EASE_EDITORIAL }}
+                className="max-w-xl text-base leading-[1.85] text-[#1F2730] sm:text-[17px]"
+              >
                 {EXECUTIVE_IDENTITY.heroIntroduction}
-              </p>
+              </motion.p>
 
-              <div className="mt-10 flex flex-wrap items-center gap-6">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={introRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+                transition={{ duration: 0.65, delay: 0.45, ease: EASE_EDITORIAL }}
+                className="mt-10 flex flex-wrap items-center gap-6"
+              >
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-3 bg-[#0D1B2A] px-7 py-4 text-xs font-medium tracking-[0.1em] text-[#F7F4EE] transition-colors hover:bg-[#1E3A58] whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center gap-3 bg-[#0D1B2A] px-7 py-4 text-xs font-medium tracking-[0.1em] text-[#F7F4EE] transition-colors hover:bg-[#1E3A58] whitespace-nowrap shrink-0"
                 >
                   <span>EXPLORE LEADERSHIP JOURNEY</span>
-                  <ArrowRight className="h-4 w-4 text-[#D2B47C]" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 text-[#D2B47C] transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
                 <CvDownloadButton variant="text" label="Download Official Executive CV (PDF)" />
-              </div>
+              </motion.div>
 
-              <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-[#0D1B2A]/12 pt-7">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={introRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                transition={{ duration: 0.7, delay: 0.55, ease: EASE_EDITORIAL }}
+                className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-[#0D1B2A]/12 pt-7"
+              >
                 <div>
                   <p className="font-serif text-3xl font-medium text-[#0D1B2A] tabular-nums">28+</p>
                   <p className="mt-1 text-xs text-[#59636E]">Years in Agribusiness</p>
@@ -124,40 +163,59 @@ export function HomePage() {
                   <p className="font-serif text-3xl font-medium text-[#0D1B2A] tabular-nums">50+</p>
                   <p className="mt-1 text-xs text-[#59636E]">Institutional Honours</p>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Museum-Matted Official Portrait Column */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div
+                <motion.div
+                  initial={{ opacity: 0, x: -10, y: -10 }}
+                  animate={
+                    introRevealed
+                      ? { opacity: 1, x: 0, y: 0 }
+                      : { opacity: 0, x: -10, y: -10 }
+                  }
+                  transition={{ duration: 0.85, delay: 0.32, ease: EASE_EDITORIAL }}
                   className="pointer-events-none absolute -right-4 -bottom-4 hidden h-full w-full bg-[#0D1B2A] sm:block"
                   aria-hidden="true"
                 />
-                <figure className="relative border border-[#0D1B2A]/15 bg-[#FCFBF8] p-3 sm:p-4">
+                <motion.figure
+                  initial={{ opacity: 0, y: 22 }}
+                  animate={introRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+                  transition={{ duration: 0.8, delay: 0.24, ease: EASE_EDITORIAL }}
+                  className="relative border border-[#0D1B2A]/15 bg-[#FCFBF8] p-3 sm:p-4"
+                >
                   <div className="aspect-[3/4] overflow-hidden bg-[#0D1B2A]">
-                    <picture className="block h-full w-full">
-                      <source
-                        type="image/webp"
-                        srcSet={HERO_PORTRAIT_SOURCES.webpSrcSet}
-                        sizes={HERO_PORTRAIT_SOURCES.sizes}
-                      />
-                      <source
-                        type="image/jpeg"
-                        srcSet={HERO_PORTRAIT_SOURCES.jpegSrcSet}
-                        sizes={HERO_PORTRAIT_SOURCES.sizes}
-                      />
-                      <img
-                        src={HERO_PORTRAIT_SOURCES.fallbackSrc}
-                        alt={HERO_PORTRAIT_SOURCES.alt}
-                        width={HERO_PORTRAIT_SOURCES.width}
-                        height={HERO_PORTRAIT_SOURCES.height}
-                        fetchPriority="high"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </picture>
+                    <motion.div
+                      initial={{ scale: 1.03 }}
+                      animate={introRevealed ? { scale: 1 } : { scale: 1.03 }}
+                      transition={{ duration: 1.0, delay: 0.24, ease: EASE_EDITORIAL }}
+                      className="h-full w-full"
+                    >
+                      <picture className="block h-full w-full">
+                        <source
+                          type="image/webp"
+                          srcSet={HERO_PORTRAIT_SOURCES.webpSrcSet}
+                          sizes={HERO_PORTRAIT_SOURCES.sizes}
+                        />
+                        <source
+                          type="image/jpeg"
+                          srcSet={HERO_PORTRAIT_SOURCES.jpegSrcSet}
+                          sizes={HERO_PORTRAIT_SOURCES.sizes}
+                        />
+                        <img
+                          src={HERO_PORTRAIT_SOURCES.fallbackSrc}
+                          alt={HERO_PORTRAIT_SOURCES.alt}
+                          width={HERO_PORTRAIT_SOURCES.width}
+                          height={HERO_PORTRAIT_SOURCES.height}
+                          fetchPriority="high"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="block h-full w-full object-cover object-top"
+                        />
+                      </picture>
+                    </motion.div>
                   </div>
                   <figcaption className="flex items-baseline justify-between gap-4 pt-3.5 pb-1">
                     <div>
@@ -172,7 +230,7 @@ export function HomePage() {
                       LAGOS, NG
                     </span>
                   </figcaption>
-                </figure>
+                </motion.figure>
               </div>
             </div>
           </div>
@@ -198,8 +256,19 @@ export function HomePage() {
             </div>
 
             <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {VERIFIED_LEDGER.map((item) => (
-                <div key={item.label} className="border-t border-[#B59254]/35 pt-6">
+              {VERIFIED_LEDGER.map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: idx * 0.07,
+                    ease: EASE_EDITORIAL,
+                  }}
+                  className="border-t border-[#B59254]/35 pt-6"
+                >
                   <p className="font-serif text-5xl font-medium tracking-tight text-[#F7F4EE] sm:text-[54px]">
                     <AnimatedCounter
                       target={item.target}
@@ -213,7 +282,7 @@ export function HomePage() {
                   <p className="mt-1.5 text-sm leading-relaxed text-[#F7F4EE]/65">
                     {item.context}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </Reveal>

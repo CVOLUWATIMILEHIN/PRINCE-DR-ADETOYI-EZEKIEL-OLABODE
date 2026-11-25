@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
+import { IntroProvider } from './components/IntroPreloader';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -14,22 +15,24 @@ import { ContactPage } from './pages/ContactPage';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/public-service" element={<PublicServicePage />} />
-            <Route path="/enterprise" element={<EnterprisePage />} />
-            <Route path="/governance" element={<GovernancePage />} />
-            <Route path="/recognition" element={<RecognitionPage />} />
-            <Route path="/publications" element={<PublicationsPage />} />
-            <Route path="/community" element={<CommunityPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <IntroProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/public-service" element={<PublicServicePage />} />
+              <Route path="/enterprise" element={<EnterprisePage />} />
+              <Route path="/governance" element={<GovernancePage />} />
+              <Route path="/recognition" element={<RecognitionPage />} />
+              <Route path="/publications" element={<PublicationsPage />} />
+              <Route path="/community" element={<CommunityPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </IntroProvider>
     </MotionConfig>
   );
 }

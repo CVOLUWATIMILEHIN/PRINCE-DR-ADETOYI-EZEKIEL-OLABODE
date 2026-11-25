@@ -20,6 +20,14 @@ export const EXECUTIVE_IDENTITY = {
   referencesNote: 'Available on request',
 } as const;
 
+export const SITE_CREDITS = {
+  label: 'Powered by',
+  brandName: (import.meta.env.VITE_POWERED_BY_NAME as string | undefined)?.trim() || '',
+  portfolioUrl:
+    (import.meta.env.VITE_POWERED_BY_URL as string | undefined)?.trim() ||
+    'https://oluwatimilehin-cv.vercel.app/',
+} as const;
+
 export interface StatMetric {
   id: string;
   target: number;
