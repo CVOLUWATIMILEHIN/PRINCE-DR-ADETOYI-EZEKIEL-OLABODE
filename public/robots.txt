@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Sitemap URL is automatically updated to your production domain during Vercel/Vite builds
+# when VITE_SITE_URL or VERCEL_PROJECT_PRODUCTION_URL is available.
+Sitemap: /sitemap.xml

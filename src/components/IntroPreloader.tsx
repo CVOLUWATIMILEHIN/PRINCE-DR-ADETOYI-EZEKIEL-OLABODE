@@ -167,14 +167,14 @@ export function IntroProvider({ children }: IntroProviderProps) {
 
               {/* Line 2: Full Name */}
               <div className="mt-1 overflow-hidden pb-2">
-                <motion.h1
+                <motion.p
                   initial={prefersReducedMotion ? { opacity: 0 } : { y: '108%', opacity: 0 }}
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{ duration: 0.88, delay: 0.48, ease: EASE_EDITORIAL }}
                   className="font-serif text-[36px] leading-[1.08] font-medium tracking-[0.015em] text-[#F7F4EE] sm:text-6xl lg:text-[68px]"
                 >
                   Adetoyi Ezekiel Olabode
-                </motion.h1>
+                </motion.p>
               </div>
 
               {/* Subtle Designation Line */}
