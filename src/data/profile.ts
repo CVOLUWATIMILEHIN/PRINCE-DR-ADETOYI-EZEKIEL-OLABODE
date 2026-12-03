@@ -22,10 +22,10 @@ export const EXECUTIVE_IDENTITY = {
 
 export const SITE_CREDITS = {
   label: 'Powered by',
-  brandName: (import.meta.env.VITE_POWERED_BY_NAME as string | undefined)?.trim() || '',
+  brandName: (import.meta.env.VITE_POWERED_BY_NAME as string | undefined)?.trim() || 'CV by Vincent',
   portfolioUrl:
     (import.meta.env.VITE_POWERED_BY_URL as string | undefined)?.trim() ||
-    'https://oluwatimilehin-cv.vercel.app/',
+    'https://oluwatimilehinc.vercel.app/',
 } as const;
 
 export interface StatMetric {
