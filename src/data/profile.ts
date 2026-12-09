@@ -28,6 +28,37 @@ export const SITE_CREDITS = {
     'https://oluwatimilehinc.vercel.app/',
 } as const;
 
+export type SocialPlatform = 'linkedin' | 'facebook' | 'x' | 'instagram';
+
+export interface SocialLinkItem {
+  id: SocialPlatform;
+  label: string;
+  url: string;
+}
+
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/olabode-adetoyi-12927a150/',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    url: 'https://www.facebook.com/olabode.adetoyi',
+  },
+  {
+    id: 'x',
+    label: 'X',
+    url: 'https://x.com/PrinceOlabode4',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    url: 'https://www.instagram.com/olabode.adetoyi/',
+  },
+];
+
 export interface StatMetric {
   id: string;
   target: number;
