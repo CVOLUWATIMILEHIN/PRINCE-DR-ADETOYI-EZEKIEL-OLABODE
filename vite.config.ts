@@ -13,6 +13,7 @@ const SEO_ROUTES = [
   {path: '/recognition', priority: '0.8'},
   {path: '/publications', priority: '0.8'},
   {path: '/community', priority: '0.8'},
+  {path: '/news', priority: '0.9'},
   {path: '/contact', priority: '0.8'},
   {path: '/Adetoyi_Olabode_Executive_CV.pdf', priority: '0.7'},
 ];

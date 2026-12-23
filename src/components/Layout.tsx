@@ -59,6 +59,7 @@ const NAV_ITEMS = [
   { label: 'Honours', to: '/recognition' },
   { label: 'Publications', to: '/publications' },
   { label: 'Community', to: '/community' },
+  { label: 'News', to: '/news' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -122,7 +123,7 @@ export function Layout() {
           </Link>
 
           {/* Zone 2: Refined Single-Line Typography Links */}
-          <nav aria-label="Primary Navigation" className="hidden items-center gap-6 xl:flex">
+          <nav aria-label="Primary Navigation" className="hidden items-center gap-4 2xl:gap-5 xl:flex">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -353,6 +354,11 @@ export function Layout() {
                 <li>
                   <Link to="/community" className="transition-colors hover:text-[#F7F4EE]">
                     Community Impact
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/news" className="transition-colors hover:text-[#F7F4EE]">
+                    News & Visitations
                   </Link>
                 </li>
                 <li>

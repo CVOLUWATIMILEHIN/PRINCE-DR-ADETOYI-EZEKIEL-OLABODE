@@ -10,6 +10,7 @@ import { GovernancePage } from './pages/GovernancePage';
 import { RecognitionPage } from './pages/RecognitionPage';
 import { PublicationsPage } from './pages/PublicationsPage';
 import { CommunityPage } from './pages/CommunityPage';
+import { NewsPage } from './pages/NewsPage';
 import { ContactPage } from './pages/ContactPage';
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
               <Route path="/recognition" element={<RecognitionPage />} />
               <Route path="/publications" element={<PublicationsPage />} />
               <Route path="/community" element={<CommunityPage />} />
+              <Route path="/news" element={<NewsPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

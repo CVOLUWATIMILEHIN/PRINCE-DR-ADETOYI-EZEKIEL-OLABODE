@@ -415,10 +415,10 @@ export function EnterprisePage() {
                   </p>
                 </div>
                 <Link
-                  to="/#recent-update"
+                  to="/news#fayemi-visits-value-ingredients-ado-ekiti"
                   className="inline-flex items-center gap-2 border-b border-[#B59254] pb-1 text-xs font-semibold tracking-[0.08em] text-[#0D1B2A] hover:text-[#1E3A58] whitespace-nowrap shrink-0"
                 >
-                  <span>READ FULL STATEMENT</span>
+                  <span>READ FULL REPORT</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#B59254]" aria-hidden="true" />
                 </Link>
               </div>

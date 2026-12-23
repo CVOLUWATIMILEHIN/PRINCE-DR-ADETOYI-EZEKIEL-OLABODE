@@ -737,27 +737,24 @@ export interface RecentUpdateStatement {
 }
 
 export const RECENT_FACILITY_UPDATE: RecentUpdateStatement = {
-  kicker: 'RECENT UPDATE · ADO-EKITI, EKITI STATE',
-  title: 'Official Visit to Value Ingredients Ltd & Ekiti Industrialist of the Year',
+  kicker: 'LATEST NEWS & VISITATION · ADO-EKITI',
+  title: 'Former Ekiti Governor Dr. Kayode Fayemi Tours Value Ingredients Ltd',
   subtitle:
-    'Following an official inspection by Dr. Kayode Fayemi, Former Governor of Ekiti State, of Value Ingredients Ltd’s farm-to-market processing premises in Ado-Ekiti — alongside congratulations on winning the Ekiti Industrialist of the Year Award.',
-  attribution: 'Dr. Kayode Fayemi, Former Governor of Ekiti State · Official Facility Visit, Ado-Ekiti',
+    'During an official visit to the Ado-Ekiti processing premises, Dr. Fayemi commended Value Ingredients Ltd’s integrated farm-to-market operations, youth employment impact, and Prince Dr. Adetoyi Ezekiel Olabode’s Ekiti Industrialist of the Year Award.',
+  attribution: 'News & Official Visitations · Ado-Ekiti, Ekiti State',
   awardHighlight: 'Ekiti Industrialist of the Year Award',
   paragraphs: [
-    'I was glad to visit the official premises of Value Ingredients Ltd in Ado Ekiti, a company with complete agricultural value chain operations from farm to market to our dining table.',
-    'In addition to establishing their own farms across the state, Value Ingredients Ltd now produces well-packaged Yam flour, Gaari, Fufu and Cassava flakes for local and international markets. The CEO of the company, Hon Bode Adetoyi was Commissioner for Agriculture and Food Security in my government and has decided to be an exemplar in the sector where he led government’s policies and programmes.',
-    'During his time in office, Bode Adetoyi played a critical role in the transformation of the sector, with landmark projects like the resuscitation of the Ikun Dairy Farm in partnership with Promasidor Ltd, establishment of Agbayewa Farms, the largest cassava producer in the country among other commercial scale farms, empowered several small scale outgrower schemes and laid the foundation of the Special Agric Processing Zone (SAPZ) that has now been deepened under the Oyebanji administration.',
-    'Most successful economies thrive on small and medium scale productive enterprises of this nature and I’m really glad Bode has ventured into an area where many fear to tread, giving hope to a lot of youngsters now employed in the sector whilst promoting backward integration in the agriculture segment of our economy.',
-    'I also congratulate Bode on winning the Ekiti Industrialist of the Year Award, a well-deserved recognition of his entrepreneurial vision and contribution to the industrial and agricultural development of our state.',
+    'Former Governor of Ekiti State, Dr. Kayode Fayemi, toured Value Ingredients Ltd’s processing premises in Ado-Ekiti to inspect its integrated agricultural value chain — from company-owned farms across the state to packaged yam flour, gaari, fufu, and cassava flakes prepared for domestic and international markets.',
+    'Highlighting Prince Dr. Adetoyi Ezekiel Olabode’s transition from public policy to enterprise execution, Dr. Fayemi recalled landmark projects delivered during his tenure as Commissioner for Agriculture and Food Security — including Ikun Dairy Farm (with Promasidor Ltd), Agbeyewa Farms, outgrower schemes, and foundational SAPZ work continued under the Oyebanji administration.',
   ],
   highlights: [
     {
       label: 'Facility Operations',
-      detail: 'Farm-to-market processing in Ado-Ekiti with state-wide farms',
+      detail: 'Farm-to-market processing in Ado-Ekiti backed by state-wide farms',
     },
     {
-      label: 'Packaged Exports',
-      detail: 'Yam flour, Gaari, Fufu & Cassava flakes for local and international markets',
+      label: 'Local & Export Staples',
+      detail: 'Yam flour, gaari, fufu, cassava flakes & Value Ogi cartons',
     },
     {
       label: 'Recent Recognition',
