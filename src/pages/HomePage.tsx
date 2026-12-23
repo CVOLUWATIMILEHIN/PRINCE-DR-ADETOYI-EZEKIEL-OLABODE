@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { EXECUTIVE_IDENTITY, PUBLICATIONS } from '../data/profile';
+import {
+  EXECUTIVE_IDENTITY,
+  PUBLICATIONS,
+  RECENT_FACILITY_UPDATE,
+} from '../data/profile';
 import {
   CREDENTIAL_AND_PRESS_MEDIA,
   ENTERPRISE_LEADERSHIP_MEDIA,
@@ -11,6 +15,7 @@ import {
   PUBLICATION_MEDIA,
   PUBLIC_SERVICE_MEDIA,
   VALUE_BRAND_SHOWCASE,
+  VALUE_FACILITY_VISIT_GALLERY,
   type MediaAsset,
 } from '../data/media';
 import { AnimatedCounter } from '../components/AnimatedCounter';
@@ -601,6 +606,225 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 4B. RECENT UPDATE — OFFICIAL VISIT TO VALUE INGREDIENTS LTD, ADO-EKITI */}
+      <section
+        id="recent-update"
+        className="border-t border-[#B59254]/30 bg-[#0D1B2A] py-24 text-[#F7F4EE] sm:py-28"
+      >
+        <div className="mx-auto max-w-[1320px] px-6 sm:px-10">
+          <Reveal>
+            <EditorialHeading
+              index="III"
+              light
+              kicker={RECENT_FACILITY_UPDATE.kicker}
+              title={RECENT_FACILITY_UPDATE.title}
+              description={RECENT_FACILITY_UPDATE.subtitle}
+            />
+
+            <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+              {/* Verbatim Statement */}
+              <div className="lg:col-span-7">
+                <blockquote className="space-y-5 border-t border-[#B59254]/40 pt-8">
+                  {RECENT_FACILITY_UPDATE.paragraphs.map((paragraph, idx) => (
+                    <p
+                      key={idx}
+                      className={
+                        idx === 0
+                          ? 'font-serif text-2xl leading-[1.5] font-normal text-[#F7F4EE] sm:text-[26px]'
+                          : 'text-[15px] leading-[1.9] text-[#F7F4EE]/80 sm:text-base'
+                      }
+                    >
+                      {idx === 0 ? `“${paragraph}` : idx === RECENT_FACILITY_UPDATE.paragraphs.length - 1 ? `${paragraph}”` : paragraph}
+                    </p>
+                  ))}
+                  <footer className="border-t border-[#F7F4EE]/12 pt-5 font-mono text-[11px] tracking-[0.12em] text-[#D2B47C]">
+                    — {RECENT_FACILITY_UPDATE.attribution}
+                  </footer>
+                </blockquote>
+
+                <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#F7F4EE]/12 pt-8 sm:grid-cols-3">
+                  {RECENT_FACILITY_UPDATE.highlights.map((item) => (
+                    <div key={item.label}>
+                      <p className="font-mono text-[10px] tracking-[0.16em] text-[#D2B47C]">
+                        {item.label.toUpperCase()}
+                      </p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#F7F4EE]/75">
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Lead Group Photograph + Award Highlight */}
+              <div className="lg:col-span-5">
+                <figure className="border border-[#F7F4EE]/15 bg-[#132539] p-3 sm:p-4">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxState({
+                        items: VALUE_FACILITY_VISIT_GALLERY,
+                        index: 0,
+                        label: 'VALUE INGREDIENTS LTD · ADO-EKITI VISIT',
+                      })
+                    }
+                    className="group relative block aspect-[3/2] w-full overflow-hidden bg-[#091420]"
+                  >
+                    <img
+                      src={VALUE_FACILITY_VISIT_GALLERY[0].url ?? ''}
+                      alt={VALUE_FACILITY_VISIT_GALLERY[0].alt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </button>
+                  <figcaption className="flex items-baseline justify-between gap-4 pt-4 pb-1">
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.16em] text-[#D2B47C]">
+                        OFFICIAL FACILITY VISIT · ADO-EKITI
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F4EE]/80">
+                        {VALUE_FACILITY_VISIT_GALLERY[0].caption}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxState({
+                          items: VALUE_FACILITY_VISIT_GALLERY,
+                          index: 0,
+                          label: 'VALUE INGREDIENTS LTD · ADO-EKITI VISIT',
+                        })
+                      }
+                      className="text-xs font-medium text-[#D2B47C] underline decoration-[#B59254] underline-offset-4 hover:text-[#F7F4EE] shrink-0"
+                    >
+                      Inspect
+                    </button>
+                  </figcaption>
+                </figure>
+
+                <div className="mt-6 border border-[#B59254]/40 bg-[#132539]/70 p-6">
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-[#D2B47C]">
+                    NEW RECOGNITION
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium text-[#F7F4EE]">
+                    {RECENT_FACILITY_UPDATE.awardHighlight}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#F7F4EE]/75">
+                    Honouring Prince Dr. Adetoyi Ezekiel Olabode’s entrepreneurial vision and contribution to industrial and agricultural development in Ekiti State.
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-6">
+                    <Link
+                      to="/recognition"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-[#D2B47C] hover:text-[#F7F4EE]"
+                    >
+                      <span>VIEW AWARDS</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      to="/enterprise#value-ingredients"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-[#F7F4EE]/80 hover:text-[#D2B47C]"
+                    >
+                      <span>VALUE INGREDIENTS</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#B59254]" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Facility Tour Photo Essay — Remaining 7 Authentic Photographs (3 + 4 Balanced Rows) */}
+            <div className="mt-16 border-t border-[#F7F4EE]/12 pt-12">
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <p className="font-mono text-[11px] tracking-[0.18em] text-[#D2B47C]">
+                    FACILITY TOUR GALLERY · 8 PHOTOGRAPHS
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium text-[#F7F4EE] sm:text-3xl">
+                    Inside the Ado-Ekiti Processing Premises
+                  </h3>
+                </div>
+                <p className="text-xs text-[#F7F4EE]/60">
+                  Select any photograph to view full resolution.
+                </p>
+              </div>
+
+              {/* Row 1: 3 Featured Operations Photographs */}
+              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
+                {VALUE_FACILITY_VISIT_GALLERY.slice(1, 4).map((asset, offset) => {
+                  const galleryIdx = offset + 1;
+                  return (
+                    <figure
+                      key={asset.url}
+                      className="group border border-[#F7F4EE]/12 bg-[#132539] p-2.5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxState({
+                            items: VALUE_FACILITY_VISIT_GALLERY,
+                            index: galleryIdx,
+                            label: 'VALUE INGREDIENTS LTD · ADO-EKITI VISIT',
+                          })
+                        }
+                        className="block aspect-[3/2] w-full overflow-hidden bg-[#091420]"
+                      >
+                        <img
+                          src={asset.url ?? ''}
+                          alt={asset.alt}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </button>
+                      <figcaption className="pt-2.5 text-xs leading-snug text-[#F7F4EE]/75">
+                        {asset.caption}
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+
+              {/* Row 2: 4 Supporting Tour Photographs */}
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {VALUE_FACILITY_VISIT_GALLERY.slice(4, 8).map((asset, offset) => {
+                  const galleryIdx = offset + 4;
+                  return (
+                    <figure
+                      key={asset.url}
+                      className="group border border-[#F7F4EE]/12 bg-[#132539] p-2.5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxState({
+                            items: VALUE_FACILITY_VISIT_GALLERY,
+                            index: galleryIdx,
+                            label: 'VALUE INGREDIENTS LTD · ADO-EKITI VISIT',
+                          })
+                        }
+                        className="block aspect-[3/2] w-full overflow-hidden bg-[#091420]"
+                      >
+                        <img
+                          src={asset.url ?? ''}
+                          alt={asset.alt}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </button>
+                      <figcaption className="pt-2.5 text-xs leading-snug text-[#F7F4EE]/75">
+                        {asset.caption}
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* 5. SUBTLE EDITORIAL VISUAL STRIP — LEADERSHIP IN THE FIELD & PUBLIC LIFE */}
       <section className="border-t border-[#0D1B2A]/10 bg-[#FCFBF8] py-20 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-6 sm:px-10">
@@ -737,6 +961,19 @@ export function HomePage() {
                   </h2>
 
                   <dl className="mt-7 divide-y divide-[#0D1B2A]/10 border-y border-[#0D1B2A]/10">
+                    <div className="py-4">
+                      <dt className="flex items-baseline justify-between gap-4">
+                        <span className="font-serif text-xl font-medium text-[#0D1B2A]">
+                          Ekiti Industrialist of the Year Award
+                        </span>
+                        <span className="font-mono text-xs text-[#B59254] tabular-nums">
+                          2026
+                        </span>
+                      </dt>
+                      <dd className="mt-1 text-xs text-[#59636E]">
+                        Entrepreneurial vision & industrial-agricultural development, Ekiti State
+                      </dd>
+                    </div>
                     <div className="py-4">
                       <dt className="flex items-baseline justify-between gap-4">
                         <span className="font-serif text-xl font-medium text-[#0D1B2A]">

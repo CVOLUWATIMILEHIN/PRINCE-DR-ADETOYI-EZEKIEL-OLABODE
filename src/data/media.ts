@@ -472,6 +472,65 @@ export const PRODUCT_MEDIA: Record<string, MediaAsset> = {
   },
 };
 
+export const VALUE_FACILITY_VISIT_GALLERY: MediaAsset[] = [
+  {
+    url: '/assets/aistudio/936711361_1800007951492000_6748301822425705067_n_ff59d767.jpg',
+    alt: 'Group photograph outside the Value Ingredients Ltd premises in Ado-Ekiti with Dr. Kayode Fayemi, Former Governor of Ekiti State, Prince Dr. Adetoyi Ezekiel Olabode, and team members wearing branded Value product shirts',
+    caption: 'Dr. Kayode Fayemi, Former Governor of Ekiti State, with Prince Dr. Adetoyi Ezekiel Olabode & Team — Value Ingredients Ltd, Ado-Ekiti',
+    credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
+    category: 'Official Visit',
+  },
+  {
+    url: '/assets/aistudio/935519323_1800007938158668_5437914412760106078_n_6c0f6859.jpg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode leading a guided walkthrough of the main processing hall at Value Ingredients Ltd in Ado-Ekiti',
+    caption: 'Guided Walkthrough of the Main Processing Hall',
+    credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
+    category: 'Processing Operations',
+  },
+  {
+    url: '/assets/aistudio/938307606_1800008008158661_2221805918502842722_n_45fdcff8.jpg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode explaining the stainless-steel cyclone dryer and milling machinery at Value Ingredients Ltd',
+    caption: 'Inspection of Industrial Drying & Milling Line',
+    credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
+    category: 'Processing Operations',
+  },
+  {
+    url: '/assets/aistudio/981905891_1800008001491995_5797629742113563524_n_feea4ed5.jpg',
+    alt: 'Inspection of hydraulic dewatering press equipment at Value Ingredients Ltd in Ado-Ekiti',
+    caption: 'Hydraulic Press & Dewatering Equipment Review',
+    credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
+    category: 'Processing Operations',
+  },
+  {
+    url: '/assets/aistudio/938689697_1800007968158665_3569983729322410254_n_e20c874b.jpg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode presenting stainless-steel processing tanks inside Value Ingredients Ltd',
+    caption: 'Stainless-Steel Processing & Fermentation Tanks',
+    credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
+    category: 'Processing Operations',
+  },
+  {
+    url: '/assets/aistudio/938410685_1800008024825326_7769855807113500046_n_31910d81.jpg',
+    alt: 'Quality-control laboratory demonstration of moisture and analytical testing instruments at Value Ingredients Ltd',
+    caption: 'Quality-Control & Analytical Testing Laboratory Briefing',
+    credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
+    category: 'Quality Assurance',
+  },
+  {
+    url: '/assets/aistudio/935986933_1800008064825322_6768718180104515125_n_bcccfbb5.jpg',
+    alt: 'Presenting branded Value Ogi 20x500g retail shipping cartons inside the packaging warehouse at Value Ingredients Ltd',
+    caption: 'Export & Retail Packaging Store — Branded Value Ogi (20 × 500g) Cartons',
+    credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
+    category: 'Packaging & Export',
+  },
+  {
+    url: '/assets/aistudio/936119466_1800007984825330_9045451406139130275_n_7c300fbc.jpg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode addressing Dr. Kayode Fayemi, Former Governor of Ekiti State, alongside young employees at Value Ingredients Ltd in Ado-Ekiti',
+    caption: 'Briefing Dr. Kayode Fayemi on Youth Employment & Local Value-Chain Operations',
+    credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
+    category: 'Youth & Team',
+  },
+];
+
 export const HOMEPAGE_EDITORIAL_STRIP: MediaAsset[] = [
   EXECUTIVE_PORTRAITS.ekitiOffice,
   AGRICULTURAL_FIELDWORK_GALLERY[2], // Commercial Dairy Barn Inspection

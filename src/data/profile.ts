@@ -726,7 +726,55 @@ export interface AwardItem {
   note?: string;
 }
 
+export interface RecentUpdateStatement {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  attribution: string;
+  awardHighlight: string;
+  paragraphs: string[];
+  highlights: { label: string; detail: string }[];
+}
+
+export const RECENT_FACILITY_UPDATE: RecentUpdateStatement = {
+  kicker: 'RECENT UPDATE · ADO-EKITI, EKITI STATE',
+  title: 'Official Visit to Value Ingredients Ltd & Ekiti Industrialist of the Year',
+  subtitle:
+    'Following an official inspection by Dr. Kayode Fayemi, Former Governor of Ekiti State, of Value Ingredients Ltd’s farm-to-market processing premises in Ado-Ekiti — alongside congratulations on winning the Ekiti Industrialist of the Year Award.',
+  attribution: 'Dr. Kayode Fayemi, Former Governor of Ekiti State · Official Facility Visit, Ado-Ekiti',
+  awardHighlight: 'Ekiti Industrialist of the Year Award',
+  paragraphs: [
+    'I was glad to visit the official premises of Value Ingredients Ltd in Ado Ekiti, a company with complete agricultural value chain operations from farm to market to our dining table.',
+    'In addition to establishing their own farms across the state, Value Ingredients Ltd now produces well-packaged Yam flour, Gaari, Fufu and Cassava flakes for local and international markets. The CEO of the company, Hon Bode Adetoyi was Commissioner for Agriculture and Food Security in my government and has decided to be an exemplar in the sector where he led government’s policies and programmes.',
+    'During his time in office, Bode Adetoyi played a critical role in the transformation of the sector, with landmark projects like the resuscitation of the Ikun Dairy Farm in partnership with Promasidor Ltd, establishment of Agbayewa Farms, the largest cassava producer in the country among other commercial scale farms, empowered several small scale outgrower schemes and laid the foundation of the Special Agric Processing Zone (SAPZ) that has now been deepened under the Oyebanji administration.',
+    'Most successful economies thrive on small and medium scale productive enterprises of this nature and I’m really glad Bode has ventured into an area where many fear to tread, giving hope to a lot of youngsters now employed in the sector whilst promoting backward integration in the agriculture segment of our economy.',
+    'I also congratulate Bode on winning the Ekiti Industrialist of the Year Award, a well-deserved recognition of his entrepreneurial vision and contribution to the industrial and agricultural development of our state.',
+  ],
+  highlights: [
+    {
+      label: 'Facility Operations',
+      detail: 'Farm-to-market processing in Ado-Ekiti with state-wide farms',
+    },
+    {
+      label: 'Packaged Exports',
+      detail: 'Yam flour, Gaari, Fufu & Cassava flakes for local and international markets',
+    },
+    {
+      label: 'Recent Recognition',
+      detail: 'Winner, Ekiti Industrialist of the Year Award',
+    },
+  ],
+};
+
 export const LANDMARK_AWARDS: AwardItem[] = [
+  {
+    year: '2026',
+    era: '2021–2026',
+    title: 'Ekiti Industrialist of the Year Award',
+    issuer: 'Industrial & Agricultural Development Recognition, Ekiti State',
+    highlight: true,
+    note: 'Recognising entrepreneurial vision and contribution to the industrial and agricultural development of Ekiti State through Value Ingredients Ltd.',
+  },
   {
     year: '2026',
     era: '2021–2026',
@@ -770,6 +818,12 @@ export const LANDMARK_AWARDS: AwardItem[] = [
 
 export const CHRONOLOGICAL_AWARDS: AwardItem[] = [
   // 2021-2026
+  {
+    year: '2026',
+    era: '2021–2026',
+    title: 'Ekiti Industrialist of the Year Award',
+    issuer: 'Industrial & Agricultural Development Recognition, Ekiti State',
+  },
   {
     year: '2026',
     era: '2021–2026',

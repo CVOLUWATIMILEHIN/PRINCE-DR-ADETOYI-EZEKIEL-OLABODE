@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   EXECUTIVE_IDENTITY,
+  RECENT_FACILITY_UPDATE,
   VALUE_INGREDIENTS_PRODUCTS,
 } from '../data/profile';
 import {
   ENTERPRISE_LEADERSHIP_MEDIA,
   PRODUCT_MEDIA,
   VALUE_BRAND_SHOWCASE,
+  VALUE_FACILITY_VISIT_GALLERY,
   type MediaAsset,
 } from '../data/media';
 import {
@@ -394,6 +396,63 @@ export function EnterprisePage() {
                     ))}
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* ADO-EKITI PROCESSING FACILITY & OFFICIAL VISIT GALLERY */}
+            <div className="mt-20 border-t border-[#0D1B2A]/12 pt-14">
+              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+                <div className="max-w-3xl">
+                  <p className="font-mono text-[11px] tracking-[0.16em] text-[#B59254]">
+                    ADO-EKITI PROCESSING PREMISES · OFFICIAL FACILITY VISIT
+                  </p>
+                  <h3 className="mt-2 font-serif text-3xl font-medium text-[#0D1B2A]">
+                    Farm-to-Market Operations Inspected in Ado-Ekiti
+                  </h3>
+                  <p className="mt-3 text-sm leading-[1.85] text-[#59636E]">
+                    During an official visit by <strong>Dr. Kayode Fayemi, Former Governor of Ekiti State</strong>, to Value Ingredients Ltd’s Ado-Ekiti premises, the company’s complete agricultural value chain — own farms across Ekiti State, quality-control laboratory, industrial drying and milling machinery, youth workforce, and packaged Yam flour, Gaari, Fufu, Cassava flakes, and Value Ogi cartons for local and international markets — was commended alongside congratulations on the{' '}
+                    <strong>{RECENT_FACILITY_UPDATE.awardHighlight}</strong>.
+                  </p>
+                </div>
+                <Link
+                  to="/#recent-update"
+                  className="inline-flex items-center gap-2 border-b border-[#B59254] pb-1 text-xs font-semibold tracking-[0.08em] text-[#0D1B2A] hover:text-[#1E3A58] whitespace-nowrap shrink-0"
+                >
+                  <span>READ FULL STATEMENT</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#B59254]" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {VALUE_FACILITY_VISIT_GALLERY.map((asset, idx) => (
+                  <figure
+                    key={asset.url}
+                    className="group border border-[#0D1B2A]/12 bg-[#FCFBF8] p-2.5"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxState({
+                          items: VALUE_FACILITY_VISIT_GALLERY,
+                          index: idx,
+                          label: 'VALUE INGREDIENTS LTD · ADO-EKITI VISIT',
+                        })
+                      }
+                      className="block aspect-[3/2] w-full overflow-hidden bg-[#0D1B2A]"
+                    >
+                      <img
+                        src={asset.url ?? ''}
+                        alt={asset.alt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </button>
+                    <figcaption className="pt-2.5 text-xs leading-snug text-[#59636E]">
+                      {asset.caption}
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
             </div>
           </Reveal>

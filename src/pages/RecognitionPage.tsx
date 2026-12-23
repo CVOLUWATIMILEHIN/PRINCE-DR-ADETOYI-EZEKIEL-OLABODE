@@ -90,7 +90,7 @@ export function RecognitionPage() {
         kicker="AWARDS & RECOGNITION · 50+ HONOURS"
         title="Two Decades of Institutional & International Recognition"
         lead="Honoured across Nigerian agribusiness, enterprise growth, sub-national public administration, academic fellowships, and humanitarian leadership — documented chronologically without fabricated endorsements."
-        meta="Nigeria 50 (2013) · Honorary Doctorate (2019) · AgroNigeria Highflyers (2021) · Ekiti Builder Award"
+        meta="Nigeria 50 (2013) · Honorary Doctorate (2019) · AgroNigeria Highflyers (2021) · Ekiti Industrialist of the Year"
       >
         <CvDownloadButton variant="champagne" size="md" />
       </MonographHeader>
