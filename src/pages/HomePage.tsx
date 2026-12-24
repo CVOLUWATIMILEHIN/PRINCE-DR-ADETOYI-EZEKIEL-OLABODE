@@ -874,28 +874,34 @@ export function HomePage() {
                   <dl className="mt-7 divide-y divide-[#0D1B2A]/10 border-y border-[#0D1B2A]/10">
                     <div className="py-4">
                       <dt className="flex items-baseline justify-between gap-4">
-                        <span className="font-serif text-xl font-medium text-[#0D1B2A]">
+                        <Link
+                          to="/news#ekiti-industrialist-of-the-year-award"
+                          className="font-serif text-xl font-medium text-[#0D1B2A] transition-colors hover:text-[#B59254]"
+                        >
                           Ekiti Industrialist of the Year Award
-                        </span>
-                        <span className="font-mono text-xs text-[#B59254] tabular-nums">
-                          2026
+                        </Link>
+                        <span className="font-mono text-xs text-[#B59254] tabular-nums shrink-0">
+                          22 Dec 2026
                         </span>
                       </dt>
                       <dd className="mt-1 text-xs text-[#59636E]">
-                        Entrepreneurial vision & industrial-agricultural development, Ekiti State
+                        Kayegbo Media · Kayegbo International Event Magazine, Ado-Ekiti
                       </dd>
                     </div>
                     <div className="py-4">
                       <dt className="flex items-baseline justify-between gap-4">
-                        <span className="font-serif text-xl font-medium text-[#0D1B2A]">
+                        <Link
+                          to="/news#ekiti-builder-leadership-award-investiture"
+                          className="font-serif text-xl font-medium text-[#0D1B2A] transition-colors hover:text-[#B59254]"
+                        >
                           Ekiti Builder Leadership Award
-                        </span>
-                        <span className="font-mono text-xs text-[#B59254] tabular-nums">
-                          Ekiti @ 30
+                        </Link>
+                        <span className="font-mono text-xs text-[#B59254] tabular-nums shrink-0">
+                          1 Oct 2026
                         </span>
                       </dt>
                       <dd className="mt-1 text-xs text-[#59636E]">
-                        Editorial Board of Kayegbo International Magazine (1996–2026)
+                        Editorial Board of Kayegbo Media · Kayegbo @ 30 &amp; Ekiti @ 30 (1996–2026)
                       </dd>
                     </div>
                     <div className="py-4">

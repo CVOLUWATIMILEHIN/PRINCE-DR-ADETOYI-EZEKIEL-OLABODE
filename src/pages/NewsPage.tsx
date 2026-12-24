@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   NEWS_ARTICLES,
   NEWS_CATEGORIES,
@@ -126,6 +126,12 @@ export function NewsPage() {
                     <p className="mt-5 text-base leading-[1.85] text-[#59636E] sm:text-lg">
                       {article.summary}
                     </p>
+
+                    {article.byline && (
+                      <p className="mt-4 font-mono text-[11px] tracking-[0.12em] text-[#B59254]">
+                        BY {article.byline.toUpperCase()}
+                      </p>
+                    )}
                   </div>
 
                   {/* Lead Image + Article Body */}
@@ -146,8 +152,73 @@ export function NewsPage() {
                         ))}
                       </div>
 
+                      {article.attributedAddress && (
+                        <blockquote className="mt-10 border border-[#0D1B2A]/12 border-l-2 border-l-[#B59254] bg-[#FCFBF8] p-6 sm:p-8">
+                          <p className="font-mono text-[10px] tracking-[0.18em] text-[#B59254]">
+                            {article.attributedAddress.kicker}
+                          </p>
+                          <h3 className="mt-2.5 font-serif text-2xl leading-[1.2] font-medium text-[#0D1B2A]">
+                            {article.attributedAddress.heading}
+                          </h3>
+                          <p className="mt-2 text-xs text-[#59636E]">
+                            <span className="font-semibold text-[#0D1B2A]">
+                              {article.attributedAddress.speaker}
+                            </span>{' '}
+                            · {article.attributedAddress.role}
+                          </p>
+                          {article.attributedAddress.note && (
+                            <p className="mt-1 text-xs italic text-[#59636E]">
+                              {article.attributedAddress.note}
+                            </p>
+                          )}
+
+                          <div className="mt-6 space-y-4 border-t border-[#0D1B2A]/10 pt-5 text-[15px] leading-[1.85] text-[#1F2730]">
+                            {article.attributedAddress.paragraphs.map((para, idx) => (
+                              <p key={idx}>{para}</p>
+                            ))}
+                            {article.attributedAddress.closing && (
+                              <p className="pt-2 font-serif text-lg italic text-[#0D1B2A]">
+                                {article.attributedAddress.closing}
+                              </p>
+                            )}
+                          </div>
+                        </blockquote>
+                      )}
+
+                      {article.externalLinks && article.externalLinks.length > 0 && (
+                        <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#0D1B2A]/12 pt-7">
+                          {article.externalLinks.map((link, idx) => (
+                            <a
+                              key={link.href}
+                              href={link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={
+                                idx === 0
+                                  ? 'inline-flex items-center gap-2 bg-[#0D1B2A] px-5 py-3 text-xs font-semibold tracking-[0.08em] text-[#F7F4EE] transition-colors hover:bg-[#1E3A58] whitespace-nowrap shrink-0'
+                                  : 'inline-flex items-center gap-2 border border-[#0D1B2A]/20 bg-[#FCFBF8] px-5 py-3 text-xs font-semibold tracking-[0.08em] text-[#0D1B2A] transition-colors hover:border-[#B59254] hover:text-[#1E3A58] whitespace-nowrap shrink-0'
+                              }
+                            >
+                              <span>{link.label.toUpperCase()}</span>
+                              <ArrowUpRight
+                                className={`h-3.5 w-3.5 ${
+                                  idx === 0 ? 'text-[#D2B47C]' : 'text-[#B59254]'
+                                }`}
+                                aria-hidden="true"
+                              />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+
                       {article.relatedLinks && article.relatedLinks.length > 0 && (
-                        <div className="mt-10 flex flex-wrap items-center gap-8 border-t border-[#0D1B2A]/12 pt-7">
+                        <div
+                          className={`${
+                            article.externalLinks && article.externalLinks.length > 0
+                              ? 'mt-6 pt-5'
+                              : 'mt-10 border-t border-[#0D1B2A]/12 pt-7'
+                          } flex flex-wrap items-center gap-8`}
+                        >
                           {article.relatedLinks.map((link) => (
                             <Link
                               key={link.to}
@@ -227,16 +298,22 @@ export function NewsPage() {
                     </div>
                   </div>
 
-                  {/* Full Photo Gallery for Visitation Articles */}
+                  {/* Full Photo Gallery for Visitation / Investiture Articles */}
                   {hasFullGallery && (
                     <div className="mt-14 border-t border-[#0D1B2A]/12 pt-12">
                       <EditorialHeading
                         kicker={`PHOTO REPORT · ${gallery.length} PHOTOGRAPHS`}
-                        title="Inside the Official Visit"
+                        title={article.galleryTitle ?? 'Photo Report'}
                         description="Select any photograph to view it at full resolution with next/previous navigation."
                       />
 
-                      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                      <div
+                        className={`mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 ${
+                          gallery.length === 3 || gallery.length === 5
+                            ? 'lg:grid-cols-3'
+                            : 'lg:grid-cols-4'
+                        }`}
+                      >
                         {gallery.map((asset, idx) => (
                           <figure
                             key={asset.url}
@@ -258,7 +335,11 @@ export function NewsPage() {
                                 alt={asset.alt}
                                 loading="lazy"
                                 referrerPolicy="no-referrer"
-                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                                  asset.fit === 'contain'
+                                    ? 'object-contain'
+                                    : 'object-cover object-top'
+                                }`}
                               />
                             </button>
                             <figcaption className="pt-2.5 text-xs leading-snug text-[#59636E]">

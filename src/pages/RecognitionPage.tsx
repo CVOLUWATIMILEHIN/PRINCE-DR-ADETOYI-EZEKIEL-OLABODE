@@ -4,7 +4,12 @@ import {
   LANDMARK_AWARDS,
   type AwardEra,
 } from '../data/profile';
-import { CREDENTIAL_AND_PRESS_MEDIA, type MediaAsset } from '../data/media';
+import {
+  CREDENTIAL_AND_PRESS_MEDIA,
+  EKITI_BUILDER_INVESTITURE_GALLERY,
+  INDUSTRIALIST_INVESTITURE_GALLERY,
+  type MediaAsset,
+} from '../data/media';
 import {
   CvDownloadButton,
   EditorialHeading,
@@ -24,6 +29,46 @@ const ERA_TABS: AwardEra[] = [
 ];
 
 const FEATURED_ARCHIVE_MEDIA: { id: string; label: string; asset: MediaAsset }[] = [
+  {
+    id: 'industrialist-presentation-2026',
+    label: 'INDUSTRIALIST OF THE YEAR · 22 DEC 2026',
+    asset: INDUSTRIALIST_INVESTITURE_GALLERY[0],
+  },
+  {
+    id: 'industrialist-trophy-closeup-2026',
+    label: 'ENGRAVED TROPHY · KAYEGBO MEDIA',
+    asset: INDUSTRIALIST_INVESTITURE_GALLERY[4],
+  },
+  {
+    id: 'industrialist-celebration-2026',
+    label: 'INVESTITURE · ADO-EKITI CELEBRATION',
+    asset: INDUSTRIALIST_INVESTITURE_GALLERY[2],
+  },
+  {
+    id: 'ekiti-builder-presentation',
+    label: 'KAYEGBO @ 30 · PRESENTATION · 1 OCT 2026',
+    asset: EKITI_BUILDER_INVESTITURE_GALLERY[0],
+  },
+  {
+    id: 'ekiti-builder-plaque',
+    label: 'EKITI BUILDER LEADERSHIP AWARD · PLAQUE',
+    asset: EKITI_BUILDER_INVESTITURE_GALLERY[1],
+  },
+  {
+    id: 'ekiti-builder-team',
+    label: 'INVESTITURE · TEAM CELEBRATION',
+    asset: EKITI_BUILDER_INVESTITURE_GALLERY[2],
+  },
+  {
+    id: 'ekiti-builder-office-portrait',
+    label: 'AWARD MEDAL · EXECUTIVE PORTRAIT',
+    asset: EKITI_BUILDER_INVESTITURE_GALLERY[3],
+  },
+  {
+    id: 'ekiti-builder-product-showcase',
+    label: 'AWARD MEDAL · VALUE BRAND RANGE',
+    asset: EKITI_BUILDER_INVESTITURE_GALLERY[4],
+  },
   {
     id: 'ekiti-builder-feature',
     label: 'EKITI @ 30 · AWARD FEATURE',
@@ -103,7 +148,7 @@ export function RecognitionPage() {
               index="01"
               kicker="VERIFIED VISUAL ARCHIVE"
               title="Award Plaques, Magazine Covers, Ceremonies & Official Credentials"
-              description="Eight authenticated visual records spanning plaques, national press recognition, award ceremonies, keynote invitations, and Harvard Business School credentials. Select any item to inspect at full resolution."
+              description="Sixteen authenticated visual records spanning the 22 December 2026 Kayegbo Media Industrialist of the Year investiture, the 1 October 2026 Ekiti Builder Leadership Award, plaques, national press recognition, award ceremonies, keynote invitations, and Harvard Business School credentials. Select any item to inspect at full resolution."
             />
 
             <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">

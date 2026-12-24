@@ -622,6 +622,12 @@ export const GOVERNANCE_ROLES: GovernanceRole[] = [
     context: 'Institutional university governance and strategic academic oversight.',
   },
   {
+    role: 'University Ambassador (Honorary)',
+    organization: 'Bamidele Olumilua University of Education, Science and Technology (BOUESTI), Ikere-Ekiti',
+    category: 'Academic & Statutory',
+    context: 'Appointed April 2026 (Ref: BOUESTI/RO/141/VOL.IV/79) to promote university reputation, strategic partnerships, advisory support, and academic inspiration.',
+  },
+  {
     role: 'Chairman',
     organization: 'Special Agricultural Processing Zone (SAPZ), Ekiti State',
     category: 'Government Chairmanships & Committees',
@@ -765,20 +771,29 @@ export const RECENT_FACILITY_UPDATE: RecentUpdateStatement = {
 
 export const LANDMARK_AWARDS: AwardItem[] = [
   {
-    year: '2026',
+    year: '22 Dec 2026',
     era: '2021–2026',
     title: 'Ekiti Industrialist of the Year Award',
-    issuer: 'Industrial & Agricultural Development Recognition, Ekiti State',
+    issuer: 'Kayegbo Media — Kayegbo International Event Magazine (Ado-Ekiti)',
     highlight: true,
-    note: 'Recognising entrepreneurial vision and contribution to the industrial and agricultural development of Ekiti State through Value Ingredients Ltd.',
+    note: 'Formally invested on 22 December 2026 in recognition of the ₦2.7B+ Value Ingredients Ltd investment, local job creation, and agricultural industrialisation in Ekiti State.',
   },
   {
-    year: '2026',
+    year: '1 Oct 2026',
     era: '2021–2026',
     title: 'Ekiti Builder Leadership Award',
-    issuer: 'Ekiti @ 30 (1996–2026)',
+    issuer:
+      'The Editorial Board of Kayegbo Media — Publishers of Kayegbo International Events Magazine (Kayegbo Media at 30 · Ekiti @ 30, 1996–2026)',
     highlight: true,
-    note: 'Recognising enduring contributions to Ekiti State’s institutional and agricultural development.',
+    note: 'Conferred in recognition of patriotism, outstanding achievements, and immense contributions to the development of Ekiti State. Signed by Chief Solomon Morakinyo Ogunniyi (Publisher) and Life Patron Aare Afe Babalola, CON, SAN.',
+  },
+  {
+    year: '16 Apr 2026',
+    era: '2021–2026',
+    title: 'University Ambassador (Honorary)',
+    issuer: 'Bamidele Olumilua University of Education, Science and Technology (BOUESTI), Ikere-Ekiti',
+    highlight: true,
+    note: 'Honoured at the 2nd Convocation Ceremony (Ref: BOUESTI/RO/141/VOL.IV/79, signed by Registrar Mrs. F.A. Adeusi) for distinguished achievements, exemplary leadership, and national and global development contributions.',
   },
   {
     year: '2021',
@@ -816,16 +831,23 @@ export const LANDMARK_AWARDS: AwardItem[] = [
 export const CHRONOLOGICAL_AWARDS: AwardItem[] = [
   // 2021-2026
   {
-    year: '2026',
+    year: '22 Dec 2026',
     era: '2021–2026',
     title: 'Ekiti Industrialist of the Year Award',
-    issuer: 'Industrial & Agricultural Development Recognition, Ekiti State',
+    issuer: 'Kayegbo Media — Kayegbo International Event Magazine (Ado-Ekiti)',
   },
   {
-    year: '2026',
+    year: '1 Oct 2026',
     era: '2021–2026',
     title: 'Ekiti Builder Leadership Award',
-    issuer: 'Ekiti @ 30 (1996–2026)',
+    issuer:
+      'The Editorial Board of Kayegbo Media — Kayegbo International Events Magazine (Kayegbo @ 30 · Ekiti @ 30, 1996–2026 · Life Patron: Aare Afe Babalola, CON, SAN)',
+  },
+  {
+    year: '16 Apr 2026',
+    era: '2021–2026',
+    title: 'University Ambassador (Honorary)',
+    issuer: 'Bamidele Olumilua University of Education, Science and Technology (BOUESTI), Ikere-Ekiti — 2nd Convocation Ceremony (Ref: BOUESTI/RO/141/VOL.IV/79)',
   },
   {
     year: '2021',

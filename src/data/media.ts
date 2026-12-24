@@ -30,6 +30,7 @@ export interface MediaAsset {
   credit?: string;
   category?: string;
   suggestedPath?: string;
+  fit?: 'cover' | 'contain';
 }
 
 export const EXECUTIVE_PORTRAITS = {
@@ -528,6 +529,224 @@ export const VALUE_FACILITY_VISIT_GALLERY: MediaAsset[] = [
     caption: 'Briefing Dr. Kayode Fayemi on Youth Employment & Local Value-Chain Operations',
     credit: 'Value Ingredients Ltd · Ado-Ekiti Facility Visit',
     category: 'Youth & Team',
+  },
+];
+
+export const EKITI_BUILDER_INVESTITURE_GALLERY: MediaAsset[] = [
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.20.53_PM__4__6851e589.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode wearing the gold medal alongside Chief Solomon Morakinyo Ogunniyi, Publisher of Kayegbo Media, holding the framed Ekiti Builder Leadership Award plaque',
+    caption: 'Presentation of the Ekiti Builder Leadership Award — Prince Dr. Adetoyi Ezekiel Olabode & Chief Solomon Morakinyo Ogunniyi, Publisher, Kayegbo Media',
+    credit: 'Kayegbo Media at 30 · 1 October 2026',
+    category: 'Award Presentation',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.20.55_PM_3d75805e.jpeg',
+    alt: 'Close-up of the framed Ekiti Builder Leadership Award plaque presented to Prince Dr. Adetoyi Ezekiel Olabode by the Editorial Board of Kayegbo Media on 1 October 2026',
+    caption: 'Official Framed Plaque — Ekiti Builder Leadership Award (Ekiti @ 30 · Kayegbo Media at 30, 1 October 2026)',
+    credit: 'Signed by Chief Solomon Morakinyo Ogunniyi & Life Patron Aare Afe Babalola, CON, SAN',
+    category: 'Award Plaque',
+    fit: 'contain',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.20.52_PM__1__4de36aaa.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode wearing the gold medal and holding the framed Ekiti Builder Leadership Award plaque with colleagues and team members',
+    caption: 'Prince Dr. Adetoyi Ezekiel Olabode with Team Members Holding the Ekiti Builder Leadership Award Plaque',
+    credit: 'Kayegbo Media at 30 · 1 October 2026',
+    category: 'Team Celebration',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.20.53_PM__1__01060490.jpeg',
+    alt: 'Seated office portrait of Prince Dr. Adetoyi Ezekiel Olabode wearing the award medal behind an open book, with Value Ingredients Ltd product pouches displayed on the credenza',
+    caption: 'Office Portrait Following the Investiture — With Value Brand Product Range',
+    credit: 'Executive Office Archive · 2026',
+    category: 'Executive Portrait',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.20.53_PM__3__35d06739.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode standing beside packaged Value Garri, Value Ogi, Value Poundo Yam, Value Plantain Flour, and Value Fufu Flour pouches while wearing his gold award medal',
+    caption: 'Showcasing the Packaged Value Brand Range Alongside the Ekiti Builder Leadership Award Medal',
+    credit: 'Executive Office Archive · 2026',
+    category: 'Enterprise Showcase',
+  },
+];
+
+export const EWI_ADO_EKITI_VISIT_GALLERY: MediaAsset[] = [
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.20.51_PM6_f0ce3efe.jpeg',
+    alt: 'His Royal Majesty Oba (Dr.) Rufus Adeyemo Adejugbe Aladesanmi III, the Ewi of Ado-Ekiti, holding Value Poundo Yam alongside Prince Dr. Adetoyi Ezekiel Olabode holding Value Plantain Flour during a courtesy visit',
+    caption: 'His Royal Majesty, Oba (Dr.) Rufus Adeyemo Adejugbe Aladesanmi III, Ewi of Ado-Ekiti, with Prince Dr. Adetoyi Ezekiel Olabode Presenting Royal Value Foods',
+    credit: 'Royal Palace Courtesy Visit · Ado-Ekiti · 11 December 2026',
+    category: 'Royal Courtesy Visit',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.20.51_PM_cdc50ac6.jpeg',
+    alt: 'Solo portrait of His Royal Majesty Oba (Dr.) Rufus Adeyemo Adejugbe Aladesanmi III, the Ewi of Ado-Ekiti, holding a 1kg pouch of Value Poundo Yam',
+    caption: 'The Ewi of Ado-Ekiti Holding a 1kg Pouch of Value Poundo Yam at the Palace',
+    credit: 'Royal Palace Courtesy Visit · Ado-Ekiti · 11 December 2026',
+    category: 'Royal Endorsement',
+    fit: 'contain',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.20.50_PM_7d28e35f.jpeg',
+    alt: 'Three-person photograph at the palace showing a representative holding Value Ogi, the Ewi of Ado-Ekiti holding Value Poundo Yam, and Prince Dr. Adetoyi Ezekiel Olabode holding Value Plantain Flour',
+    caption: 'Presentation of the Royal Value Foods Line — Value Ogi, Value Poundo Yam & Value Plantain Flour',
+    credit: 'Royal Palace Courtesy Visit · Ado-Ekiti · 11 December 2026',
+    category: 'Product Presentation',
+  },
+];
+
+export const FAYEMI_PRODUCT_PRESENTATION_GALLERY: MediaAsset[] = [
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.37_PM1_18efbf28.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode presenting Value Ogi and Value Plantain Flour pouches to Dr. Kayode Fayemi, Former Governor of Ekiti State, and Erelu Bisi Fayemi, Former First Lady of Ekiti State',
+    caption: 'Dr. Kayode Fayemi & Erelu Bisi Fayemi Receiving Packaged Value Ingredients Ltd Products from Prince Dr. Adetoyi Ezekiel Olabode',
+    credit: 'Product Presentation · Ekiti State',
+    category: 'Product Presentation',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.37_PM4_3eda36e4.jpeg',
+    alt: 'Dr. Kayode Fayemi, Former Governor of Ekiti State, smiling while inspecting a 1kg pouch of Value Fufu Flour presented by Prince Dr. Adetoyi Ezekiel Olabode holding Value Ogi and Value Plantain Flour',
+    caption: 'Dr. Kayode Fayemi Inspecting Value Fufu Flour (1kg) Alongside Value Plantain Flour & Value Ogi',
+    credit: 'Product Presentation · Ekiti State',
+    category: 'Product Presentation',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.37_PM_d00a0544.jpeg',
+    alt: 'Erelu Bisi Fayemi and Dr. Kayode Fayemi watching as Prince Dr. Adetoyi Ezekiel Olabode presents packaged pouches from a branded Value Ogi 20 x 500g carton',
+    caption: 'Erelu Bisi Fayemi & Dr. Kayode Fayemi Appreciating the Packaged Value Ogi (20 × 500g) Export-Style Carton',
+    credit: 'Product Presentation · Ekiti State',
+    category: 'Product Presentation',
+  },
+];
+
+export const INDUSTRIALIST_INVESTITURE_GALLERY: MediaAsset[] = [
+  {
+    url: '/assets/aistudio/56_7bd26ed4.jpeg',
+    alt: 'Chief Morakinyo Ogunniyi, Publisher of Kayegbo Media, presenting the Industrialist of the Year 2026 trophy to Prince Dr. Adetoyi Ezekiel Olabode in Ado-Ekiti',
+    caption: 'Official Presentation — Chief Morakinyo Ogunniyi (Publisher, Kayegbo Media) Presenting the Industrialist of the Year 2026 Trophy to Prince Dr. Adetoyi Ezekiel Olabode',
+    credit: 'Kayegbo Media · Ado-Ekiti · 22 December 2026',
+    category: 'Trophy Presentation',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.35_PM_61409131.jpeg',
+    alt: 'Mrs. Fosudo, Prince Dr. Adetoyi Ezekiel Olabode holding the Industrialist of the Year trophy, Hon. Dapo Kolawole, and Chief Morakinyo Ogunniyi outside Value Ingredients Limited in Ado-Ekiti',
+    caption: 'Distinguished Guests Outside the Factory — Mrs. Fosudo, Prince Dr. Adetoyi Ezekiel Olabode, Hon. Dapo Kolawole & Chief Morakinyo Ogunniyi',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Dignitaries',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.33_PM66_032df401.jpeg',
+    alt: 'Wide group photograph of Value Ingredients Limited management, staff, and invited guests celebrating with Prince Dr. Adetoyi Ezekiel Olabode holding the Industrialist of the Year 2026 trophy',
+    caption: 'Celebration Outside Value Ingredients Limited with Staff, Management & Invited Guests',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Team Celebration',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.34_PM_9c6bdcc5.jpeg',
+    alt: 'Staff members in Value brand shirts gathering joyfully around Prince Dr. Adetoyi Ezekiel Olabode holding the Industrialist of the Year trophy',
+    caption: 'Value Ingredients Limited Employees Sharing the Industrialist of the Year 2026 Trophy Moment',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Team Celebration',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.33_PM_af31cfae.jpeg',
+    alt: 'Portrait of Prince Dr. Adetoyi Ezekiel Olabode wearing the medal and green Value Ingredients Limited cap holding the engraved trophy dated 22/12/2026',
+    caption: 'Close-Up Portrait with the Engraved Trophy — “Prince Olabode Adetoyi, The Industrialist of the Year, Presented by Kayegbo Media, 22/12/2026”',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Award Trophy',
+    fit: 'contain',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.32_PM12_fd984872.jpeg',
+    alt: 'Hon. Dapo Kolawole of Venite University speaking beside the Value Ingredients Limited banner while Prince Dr. Adetoyi Ezekiel Olabode stands beside displayed Royal Value Foods products',
+    caption: 'Hon. Dapo Kolawole (Venite University) Delivering Congratulatory Remarks During the Investiture Reception',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Remarks',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.32_PM33_7e735f16.jpeg',
+    alt: 'Mrs. Fosudo delivering congratulatory remarks beside Hon. Dapo Kolawole during the indoor investiture ceremony',
+    caption: 'Mrs. Fosudo Congratulating Prince Dr. Adetoyi Ezekiel Olabode & the Value Ingredients Limited Team',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Remarks',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.33_PM54_8cce5a9a.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode holding the Industrialist of the Year trophy beside a smiling staff member wearing a Value Ingredients Limited cap',
+    caption: 'Sharing the Recognition with a Value Ingredients Limited Team Member',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Team Celebration',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.32_PM_946a1a02.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode posing with a young employee wearing a green Value Ingredients Limited cap while holding the gold award trophy',
+    caption: 'Celebrating with Youth Staff Outside the Ado-Ekiti Processing Plant',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Team Celebration',
+    fit: 'contain',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.32_PM5_6378ca9d.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode raising the Kayegbo Media Industrialist of the Year trophy inside his office beside Value Poundo Yam and Value Ogi pouches',
+    caption: 'Prince Dr. Adetoyi Ezekiel Olabode Celebrating the Award Inside His Ado-Ekiti Office',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Award Trophy',
+    fit: 'contain',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.31_PM_527e9ee7.jpeg',
+    alt: 'Smiling portrait of Prince Dr. Adetoyi Ezekiel Olabode holding up the Industrialist of the Year 2026 trophy inside the office',
+    caption: 'Joyful Moment Raising the Industrialist of the Year 2026 Trophy',
+    credit: 'Kayegbo Media Investiture · Ado-Ekiti · 22 December 2026',
+    category: 'Award Trophy',
+    fit: 'contain',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.37_PM444_9c643bc4.jpeg',
+    alt: 'Kayegbo International photo collage showcasing Value Ingredients Limited Ado-Ekiti premises, processing equipment, plantain peeling team, reception banner, and packaged products',
+    caption: 'Kayegbo International Feature Collage — Value Ingredients Limited Processing Premises & Products, Ado-Ekiti',
+    credit: 'Kayegbo International · Morakinyo Ogunniyi',
+    category: 'Facility Feature',
+    fit: 'contain',
+  },
+];
+
+export const GOVERNOR_BAO_FACTORY_VISIT_GALLERY: MediaAsset[] = [
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.26_PM_bfed2fd1.jpeg',
+    alt: 'Governor Biodun Oyebanji holding Value Poundo Yam (1kg) alongside Prince Dr. Adetoyi Ezekiel Olabode holding Value Ogi and Value Ingredients Limited team members holding Value Fufu Flour and Value Plantain Flour',
+    caption: 'Governor Biodun Oyebanji (BAO) & Prince Dr. Adetoyi Ezekiel Olabode Showcasing the Packaged Value Brand Range — Poundo Yam, Ogi, Fufu Flour & Plantain Flour',
+    credit: 'Governor’s Fact-Finding Visit · Value Ingredients Ltd, Ado-Ekiti',
+    category: 'Official Visit',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.27_PM_bfb8d731.jpeg',
+    alt: 'Governor Biodun Oyebanji walking through the Value Ingredients Limited premises in Ado-Ekiti alongside Prince Dr. Adetoyi Ezekiel Olabode and delegation members',
+    caption: 'Governor Biodun Oyebanji Touring the Value Ingredients Limited Premises with Prince Dr. Adetoyi Ezekiel Olabode',
+    credit: 'Governor’s Fact-Finding Visit · Value Ingredients Ltd, Ado-Ekiti',
+    category: 'Official Visit',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.27_PM89_94ca6828.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode gesturing across the factory compound while briefing Governor Biodun Oyebanji and officials',
+    caption: 'Outdoor Facility Walkthrough & Operations Briefing Across the Ado-Ekiti Plant',
+    credit: 'Governor’s Fact-Finding Visit · Value Ingredients Ltd, Ado-Ekiti',
+    category: 'Facility Walkthrough',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.26_PM78_b9288830.jpeg',
+    alt: 'Prince Dr. Adetoyi Ezekiel Olabode explaining machinery inside the processing hall to Governor Biodun Oyebanji and officials wearing face masks',
+    caption: 'Technical Fact-Finding Briefing on Processing Machinery Inside the Factory Hall',
+    credit: 'Governor’s Fact-Finding Visit · Value Ingredients Ltd, Ado-Ekiti',
+    category: 'Processing Operations',
+  },
+  {
+    url: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.02.26_PMio_e0f9044c.jpeg',
+    alt: 'Governor Biodun Oyebanji observing food processing operations alongside Prince Dr. Adetoyi Ezekiel Olabode and staff wearing yellow hard hats and high-visibility vests',
+    caption: 'On-Site Inspection of the Agro-Processing Line with Management & Safety-Equipped Staff',
+    credit: 'Governor’s Fact-Finding Visit · Value Ingredients Ltd, Ado-Ekiti',
+    category: 'Processing Operations',
   },
 ];
 
